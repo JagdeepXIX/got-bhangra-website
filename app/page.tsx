@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const heroSlides = [
   { title: "Learn Bhangra.", subtitle: "High-energy classes for kids, teens, and adults.", image: "/images/hero-1.jpg" },
@@ -24,16 +25,25 @@ const classCards = [
 
 const events = ["Weddings", "Birthdays", "School Events", "Corporate Events", "Cultural Shows", "Private Parties"];
 const competitions = [
-  { name: "JJD 26",           slug: "jjd-26"          },
-  { name: "Aura Tour 26",     slug: "aura-tour-26"    },
-  { name: "Bhangra in the Swamp 2026", slug: "bits-26" },
-  { name: "GHG 23/24/25",     slug: "ghg"             },
-  { name: "Dil-Luminati Tour",slug: "dil-luminati-tour"},
+  { name: "JJD 26",                    slug: "jjd-26"           },
+  { name: "Aura Tour 26",              slug: "aura-tour-26"     },
+  { name: "Bhangra in the Swamp 2026", slug: "bits-26"          },
+  { name: "GHG 23/24/25",              slug: "ghg"              },
+  { name: "Dil-Luminati Tour",         slug: "dil-luminati-tour"},
 ];
 
-// ── Palette: Black × White × Peacock Blue ────────────────────────────
-const BLACK   = "#0D0D0D";
-const PEACOCK = "#005F73";
+// ── Palette: Black × White × Metallic Gold ───────────────────
+const BLACK         = "#0D0D0D";
+const GOLD          = "#C9A84C";
+const GOLD_GRADIENT = "linear-gradient(90deg, #A67208 0%, #D4A820 22%, #FBE96A 44%, #FFFAAA 52%, #F0CC40 68%, #C89010 84%, #A67208 100%)";
+
+const goldText: React.CSSProperties = {
+  background: GOLD_GRADIENT,
+  WebkitBackgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  backgroundClip: "text",
+};
+const goldBg: React.CSSProperties = { background: GOLD_GRADIENT };
 
 const navLinks = [
   { label: "Home",    href: "#home"    },
@@ -55,15 +65,13 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  const slide = heroSlides[currentSlide];
-
   return (
     <main className="min-h-screen bg-white text-neutral-900">
 
       {/* ── NAVBAR ── */}
       <header className="sticky top-0 z-50" style={{ backgroundColor: BLACK }}>
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <a href="#home" className="text-xl font-black tracking-tight" style={{ color: PEACOCK }}>
+        <nav className="flex w-full items-center justify-between px-10 py-4">
+          <a href="#home" className="text-xl font-black tracking-tight" style={goldText}>
             Got Bhangra?
           </a>
           <div className="hidden items-center gap-8 text-sm font-medium text-white/60 md:flex">
@@ -76,8 +84,8 @@ export default function Home() {
               href="https://linktr.ee/gotbhangra"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full px-5 py-2 text-sm font-bold text-white transition hover:opacity-85 md:block"
-              style={{ backgroundColor: PEACOCK }}
+              className="hidden rounded-full px-5 py-2 text-sm font-bold text-black transition hover:opacity-85 md:block"
+              style={goldBg}
             >
               Join Classes
             </a>
@@ -94,7 +102,13 @@ export default function Home() {
               {navLinks.map(({ label, href }) => (
                 <a key={href} href={href} onClick={() => setMenuOpen(false)} className="hover:text-white">{label}</a>
               ))}
-              <a href="https://linktr.ee/gotbhangra" target="_blank" rel="noopener noreferrer" className="mt-2 rounded-full px-5 py-2 text-center font-bold text-white" style={{ backgroundColor: PEACOCK }}>
+              <a
+                href="https://linktr.ee/gotbhangra"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 rounded-full px-5 py-2 text-center font-bold text-black"
+                style={goldBg}
+              >
                 Join Classes
               </a>
             </div>
@@ -105,24 +119,37 @@ export default function Home() {
       {/* ── HERO — Full-bleed photo ── */}
       <section
         id="home"
-        className="relative min-h-[760px] overflow-hidden bg-cover bg-center"
-        style={{ backgroundImage: `url(${slide.image})`, backgroundColor: BLACK }}
+        className="relative min-h-[760px] overflow-hidden"
+        style={{ backgroundColor: BLACK }}
       >
-        {/* Subtle veil so white text stays readable */}
+        {heroSlides.map((s, index) => (
+          <div
+            key={s.image}
+            className="absolute inset-0"
+            style={{ opacity: currentSlide === index ? 1 : 0, transition: "opacity 1s ease-in-out" }}
+          >
+            <Image src={s.image} alt="" fill priority={index === 0} className="object-cover object-center" />
+          </div>
+        ))}
         <div className="absolute inset-0 bg-black/40" />
 
         <div className="relative mx-auto flex min-h-[760px] max-w-7xl flex-col justify-center px-6 py-24">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest" style={{ color: PEACOCK }}>
+          <p className="mb-4 text-sm font-bold uppercase tracking-widest" style={goldText}>
             Southern California
           </p>
-          <h1 className="text-7xl font-black leading-none tracking-tight text-white md:text-9xl">
-            Got Bhangra?
-          </h1>
+          <div className="relative" style={{ width: "min(920px, 90vw)", height: 280 }}>
+            <Image
+              src="/images/logo.png"
+              alt="Got Bhangra? Dance Academy"
+              fill
+              style={{ objectFit: "cover", objectPosition: "center 49%", mixBlendMode: "screen" }}
+            />
+          </div>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row">
             <a
               href="#classes"
-              className="rounded-full px-7 py-3.5 text-center text-sm font-bold text-white shadow-lg transition hover:opacity-85"
-              style={{ backgroundColor: PEACOCK }}
+              className="rounded-full px-7 py-3.5 text-center text-sm font-bold text-black shadow-lg transition hover:opacity-85"
+              style={goldBg}
             >
               View Classes
             </a>
@@ -140,7 +167,7 @@ export default function Home() {
                 key={c.slug}
                 href={`/events/${c.slug}`}
                 className="rounded-full border px-3 py-1 text-xs font-semibold text-white/70 transition hover:text-white"
-                style={{ borderColor: `${PEACOCK}80`, backgroundColor: `${PEACOCK}25` }}
+                style={{ borderColor: `${GOLD}80`, backgroundColor: `${GOLD}25` }}
               >
                 {c.name}
               </Link>
@@ -157,7 +184,7 @@ export default function Home() {
                 style={{
                   width: currentSlide === index ? 24 : 8,
                   height: 8,
-                  backgroundColor: currentSlide === index ? PEACOCK : "rgba(255,255,255,0.3)",
+                  background: currentSlide === index ? GOLD_GRADIENT : "rgba(255,255,255,0.3)",
                 }}
                 aria-label={`Go to slide ${index + 1}`}
               />
@@ -166,27 +193,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── ABOUT — White ── */}
-      <section id="about" className="bg-white px-6 py-24">
-        <div className="mx-auto max-w-7xl">
+      {/* ── ABOUT — Stars background ── */}
+      <section id="about" className="relative overflow-hidden px-6 py-24">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/images/stars-bg.jpg)" }} />
+        <div className="absolute inset-0 bg-black/60" />
+
+        <div className="relative mx-auto max-w-7xl">
           <div className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: PEACOCK }}>About</p>
-              <h2 className="max-w-xl text-4xl font-black leading-tight text-neutral-900 md:text-6xl">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>About</p>
+              <h2 className="max-w-xl text-4xl font-black leading-tight text-white md:text-6xl">
                 What is<br />Got Bhangra?
               </h2>
             </div>
             <div className="flex flex-col items-start gap-4 md:items-end">
-              <p className="max-w-sm text-sm leading-7 text-neutral-500 md:text-right">
+              <p className="max-w-sm text-sm leading-7 text-white/60 md:text-right">
                 More than a dance class — a place to learn culture, build confidence,
                 perform with energy, and join a growing Bhangra community.
               </p>
               <a
                 href="/about"
-                className="rounded-full border-2 px-5 py-2 text-sm font-bold transition hover:text-white hover:bg-opacity-100"
-                style={{ borderColor: PEACOCK, color: PEACOCK }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = PEACOCK; (e.currentTarget as HTMLAnchorElement).style.color = "white"; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "transparent"; (e.currentTarget as HTMLAnchorElement).style.color = PEACOCK; }}
+                className="rounded-full px-5 py-2 text-sm font-bold text-black transition hover:opacity-85"
+                style={goldBg}
               >
                 Learn More →
               </a>
@@ -197,35 +225,25 @@ export default function Home() {
             {highlights.map((item) => (
               <div
                 key={item.title}
-                className="rounded-3xl border border-neutral-100 p-10 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                className="rounded-3xl p-10 transition hover:-translate-y-1"
+                style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
               >
-                <div className="mb-6 h-1 w-12 rounded-full" style={{ backgroundColor: PEACOCK }} />
-                <p className="mb-3 text-xs font-bold tracking-widest text-neutral-400">{item.label}</p>
-                <h3 className="text-xl font-black leading-snug text-neutral-900">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-neutral-500">{item.text}</p>
+                <div className="mb-6 h-1 w-12 rounded-full" style={goldBg} />
+                <p className="mb-3 text-xs font-bold tracking-widest" style={{ color: "rgba(255,255,255,0.35)" }}>{item.label}</p>
+                <h3 className="text-xl font-black leading-snug text-white">{item.title}</h3>
+                <p className="mt-4 text-sm leading-7" style={{ color: "rgba(255,255,255,0.60)" }}>{item.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CLASSES — Peacock Blue ── */}
-      <section
-        id="classes"
-        className="relative overflow-hidden px-6 py-24"
-        style={{ backgroundColor: PEACOCK }}
-      >
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)`,
-            backgroundSize: "20px 20px",
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl">
+      {/* ── CLASSES — White ── */}
+      <section id="classes" className="bg-white px-6 py-24">
+        <div className="mx-auto max-w-7xl">
           <div className="mb-16">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/60">Classes</p>
-            <h2 className="max-w-xl text-4xl font-black leading-tight text-white md:text-6xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>Classes</p>
+            <h2 className="max-w-xl text-4xl font-black leading-tight text-neutral-900 md:text-6xl">
               Join the Got<br />Bhangra Family
             </h2>
           </div>
@@ -234,9 +252,9 @@ export default function Home() {
             {classCards.map((cls) => (
               <div
                 key={cls.name}
-                className="rounded-3xl bg-white p-8 shadow-lg transition hover:-translate-y-2 hover:shadow-xl"
+                className="rounded-3xl border border-neutral-100 p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-md"
               >
-                <div className="mb-4 h-0.5 w-10 rounded-full" style={{ backgroundColor: PEACOCK }} />
+                <div className="mb-4 h-0.5 w-10 rounded-full" style={goldBg} />
                 <h3 className="text-xl font-black text-neutral-900">{cls.name}</h3>
                 <p className="mt-3 text-sm leading-6 text-neutral-500">{cls.desc}</p>
               </div>
@@ -248,8 +266,8 @@ export default function Home() {
               href="https://linktr.ee/gotbhangra"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex rounded-full bg-white px-8 py-3.5 text-sm font-bold shadow-lg transition hover:opacity-90"
-              style={{ color: PEACOCK }}
+              className="inline-flex rounded-full px-8 py-3.5 text-sm font-bold text-black shadow-lg transition hover:opacity-90"
+              style={goldBg}
             >
               Sign Up for Classes →
             </a>
@@ -257,19 +275,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── EVENTS — Black ── */}
-      <section
-        id="events"
-        className="relative overflow-hidden px-6 py-24"
-        style={{ backgroundColor: BLACK }}
-      >
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px)`,
-            backgroundSize: "24px 24px",
-          }}
-        />
+      {/* ── EVENTS — Stars background ── */}
+      <section id="events" className="relative overflow-hidden px-6 py-24">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/images/stars-bg.jpg)" }} />
+        <div className="absolute inset-0 bg-black/65" />
+
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
             <div>
@@ -283,8 +293,8 @@ export default function Home() {
               </p>
               <a
                 href="/booking"
-                className="mt-10 inline-flex rounded-full px-8 py-3.5 text-sm font-bold text-white shadow-lg transition hover:opacity-85"
-                style={{ backgroundColor: PEACOCK }}
+                className="mt-10 inline-flex rounded-full px-8 py-3.5 text-sm font-bold text-black shadow-lg transition hover:opacity-85"
+                style={goldBg}
               >
                 Send Booking Inquiry
               </a>
@@ -295,7 +305,7 @@ export default function Home() {
                 <div
                   key={event}
                   className="rounded-2xl px-6 py-8 text-sm font-black uppercase tracking-wide text-white transition hover:bg-white/10"
-                  style={{ backgroundColor: "rgba(255,255,255,0.06)", border: `1px solid ${PEACOCK}50` }}
+                  style={{ backgroundColor: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}50` }}
                 >
                   {event}
                 </div>
@@ -309,7 +319,7 @@ export default function Home() {
       <section id="gallery" className="bg-white px-6 py-24">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: PEACOCK }}>Gallery</p>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>Gallery</p>
             <h2 className="text-4xl font-black text-neutral-900 md:text-6xl">Got Memories</h2>
           </div>
 
@@ -334,10 +344,10 @@ export default function Home() {
               href="https://instagram.com/gotbhangra"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 text-sm font-bold transition hover:text-white"
-              style={{ borderColor: PEACOCK, color: PEACOCK }}
+              className="inline-flex items-center gap-2 rounded-full border-2 px-6 py-3 text-sm font-bold transition hover:opacity-80"
+              style={{ borderColor: GOLD, backgroundColor: BLACK }}
             >
-              Follow @gotbhangra on Instagram →
+              <span style={goldText}>Follow @gotbhangra on Instagram →</span>
             </a>
           </div>
         </div>
@@ -359,13 +369,13 @@ export default function Home() {
             <div className="space-y-4 text-sm text-white/45 md:text-right">
               <p>
                 <a href="https://instagram.com/gotbhangra" target="_blank" rel="noopener noreferrer"
-                   className="font-semibold hover:underline" style={{ color: PEACOCK }}>
+                   className="font-semibold hover:underline" style={goldText}>
                   Instagram: @gotbhangra
                 </a>
               </p>
               <p>
                 <a href="https://linktr.ee/gotbhangra" target="_blank" rel="noopener noreferrer"
-                   className="font-semibold hover:underline" style={{ color: PEACOCK }}>
+                   className="font-semibold hover:underline" style={goldText}>
                   linktr.ee/gotbhangra
                 </a>
               </p>
@@ -373,7 +383,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex flex-col gap-2 border-t border-white/10 pt-8 text-xs text-white/20 md:flex-row md:justify-between">
-            <p>© {new Date().getFullYear()} Got Bhangra. All rights reserved.</p>
+            <p>© 2018 Got Bhangra. All rights reserved.</p>
             <p>Southern California Bhangra Dance Academy</p>
           </div>
         </div>
