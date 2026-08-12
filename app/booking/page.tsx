@@ -3,8 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 
-const BLACK   = "#0D0D0D";
-const PEACOCK = "#005F73";
+const BLACK         = "#0D0D0D";
+const GOLD          = "#C9A84C";
+const GOLD_GRADIENT = "linear-gradient(90deg, #A67208 0%, #D4A820 22%, #FBE96A 44%, #FFFAAA 52%, #F0CC40 68%, #C89010 84%, #A67208 100%)";
+
+const goldText: React.CSSProperties = {
+  background: GOLD_GRADIENT,
+  WebkitBackgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  backgroundClip: "text",
+};
+const goldBg: React.CSSProperties = { background: GOLD_GRADIENT };
 
 const EVENT_TYPES = [
   "Wedding", "Birthday", "School Event",
@@ -51,7 +60,7 @@ export default function BookingPage() {
       {/* Navbar */}
       <header className="sticky top-0 z-50" style={{ backgroundColor: BLACK }}>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-xl font-black tracking-tight" style={{ color: PEACOCK }}>
+          <Link href="/" className="text-xl font-black tracking-tight" style={goldText}>
             Got Bhangra?
           </Link>
           <Link href="/" className="text-sm font-medium text-white/60 transition hover:text-white">
@@ -62,7 +71,7 @@ export default function BookingPage() {
 
       {/* Form */}
       <main className="mx-auto max-w-3xl px-6 py-20">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: PEACOCK }}>
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
           Book Us
         </p>
         <h1 className="mb-12 text-4xl font-black text-neutral-900 md:text-5xl">
@@ -72,7 +81,7 @@ export default function BookingPage() {
         {submitted ? (
           <div
             className="rounded-3xl p-14 text-center"
-            style={{ backgroundColor: `${PEACOCK}0D`, border: `1px solid ${PEACOCK}30` }}
+            style={{ backgroundColor: `${GOLD}0D`, border: `1px solid ${GOLD}40` }}
           >
             <p className="text-2xl font-black text-neutral-900">We got your message!</p>
             <p className="mt-3 text-neutral-500">
@@ -80,8 +89,8 @@ export default function BookingPage() {
             </p>
             <Link
               href="/"
-              className="mt-8 inline-block rounded-full px-8 py-3.5 text-sm font-bold text-white transition hover:opacity-85"
-              style={{ backgroundColor: PEACOCK }}
+              className="mt-8 inline-block rounded-full px-8 py-3.5 text-sm font-bold text-black transition hover:opacity-85"
+              style={goldBg}
             >
               Back to Home
             </Link>
@@ -169,8 +178,8 @@ export default function BookingPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-full px-8 py-4 text-sm font-bold text-white transition hover:opacity-85 disabled:opacity-50"
-              style={{ backgroundColor: PEACOCK }}
+              className="rounded-full px-8 py-4 text-sm font-bold text-black transition hover:opacity-85 disabled:opacity-50"
+              style={goldBg}
             >
               {submitting ? "Sending…" : "Send Booking Inquiry"}
             </button>

@@ -140,7 +140,7 @@ export default function AboutPage() {
 
       {/* Footer */}
       <footer className="px-6 py-10 text-center text-xs text-neutral-300" style={{ borderTop: "1px solid #f0f0f0" }}>
-        © {new Date().getFullYear()} Got Bhangra. All rights reserved.
+        © 2018–{new Date().getFullYear()} Got Bhangra. All rights reserved.
       </footer>
     </div>
   );

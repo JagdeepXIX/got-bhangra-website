@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { GALLERY_IMAGES } from "@/lib/gallery";
 
 const heroSlides = [
   { title: "Learn Bhangra.", subtitle: "High-energy classes for kids, teens, and adults.", image: "/images/hero-1.jpg" },
@@ -324,22 +325,30 @@ export default function Home() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((num) => (
-              <div
-                key={num}
+            {GALLERY_IMAGES.slice(0, 6).map((src) => (
+              <Link
+                key={src}
+                href="/gallery"
                 className="group relative flex h-72 items-end overflow-hidden rounded-3xl bg-neutral-100 bg-cover bg-center p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
                 style={{
-                  backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.7), transparent 55%), url(/images/gallery-${num}.jpg)`,
+                  backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.7), transparent 55%), url(${src})`,
                 }}
               >
                 <p className="text-xs font-bold uppercase tracking-widest text-white/60 transition group-hover:text-white">
                   Got Bhangra
                 </p>
-              </div>
+              </Link>
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Link
+              href="/gallery"
+              className="inline-flex rounded-full px-8 py-3.5 text-sm font-bold text-black shadow-lg transition hover:opacity-90"
+              style={goldBg}
+            >
+              View Full Gallery →
+            </Link>
             <a
               href="https://instagram.com/gotbhangra"
               target="_blank"
@@ -383,7 +392,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex flex-col gap-2 border-t border-white/10 pt-8 text-xs text-white/20 md:flex-row md:justify-between">
-            <p>© 2018 Got Bhangra. All rights reserved.</p>
+            <p>© 2018–{new Date().getFullYear()} Got Bhangra. All rights reserved.</p>
             <p>Southern California Bhangra Dance Academy</p>
           </div>
         </div>

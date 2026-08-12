@@ -143,7 +143,7 @@ export default async function EventPage({
         className="px-6 py-10 text-center text-xs"
         style={{ color: "rgba(255,255,255,0.2)", borderTop: "1px solid rgba(255,255,255,0.08)" }}
       >
-        © {new Date().getFullYear()} Got Bhangra. All rights reserved.
+        © 2018–{new Date().getFullYear()} Got Bhangra. All rights reserved.
       </footer>
     </div>
   );
