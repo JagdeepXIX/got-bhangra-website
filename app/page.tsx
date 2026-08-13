@@ -1,14 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { GALLERY_IMAGES } from "@/lib/gallery";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 
 const heroSlides = [
-  { title: "Learn Bhangra.", subtitle: "High-energy classes for kids, teens, and adults.", image: "/images/hero-1.jpg" },
-  { title: "Perform With Confidence.", subtitle: "Train with an academy rooted in culture, energy, and community.", image: "/images/hero-2.jpg" },
-  { title: "Book Us For Events.", subtitle: "Weddings, cultural events, school events, private parties, and more.", image: "/images/hero-3.jpg" },
+  { title: "As Seen On The Tonight Show.", subtitle: "Performing live with Diljit Dosanjh on national television.", image: "/images/hero-7.jpg", video: "/videos/hero-7.mp4", focus: 50, fadeBefore: 1.5 },
+  { title: "Perform With Confidence.", subtitle: "Train with an academy rooted in culture, energy, and community.", image: "/images/hero-2.jpg", video: "/videos/hero-2.mp4", focus: 32, fadeBefore: 1 },
+  { title: "Book Us For Events.", subtitle: "Weddings, cultural events, school events, private parties, and more.", image: "/images/hero-3.jpg", video: "/videos/hero-3.mp4", focus: 68, fadeBefore: 1.2 },
+  { title: "Trained For The Big Stage.", subtitle: "From local classes to arena performances.", image: "/images/hero-4.jpg", video: "/videos/hero-4.mp4", focus: 62, fadeBefore: 1.3 },
+  { title: "Fans In The Front Row.", subtitle: "Sharing the stage with the biggest names in Punjabi music.", image: "/images/hero-5.jpg", video: "/videos/hero-5.mp4", focus: 58, fadeBefore: 1.3 },
+  { title: "Competing At The Highest Level.", subtitle: "Junior and senior teams competing across the country.", image: "/images/hero-6.jpg", video: "/videos/hero-6.mp4", focus: 50, fadeBefore: 1.5 },
+  { title: "Learn Bhangra.", subtitle: "High-energy classes for kids, teens, and adults.", image: "/images/hero-1.jpg", video: "/videos/hero-1.mp4", focus: 58, fadeBefore: 1.5 },
+];
+
+const featuredOn = ["The Tonight Show Starring Jimmy Fallon", "Coachella", "Diljit Dosanjh World Tours"];
+
+const stats = [
+  { value: "2018", label: "Founded" },
+  { value: "2", label: "SoCal Locations", countUp: true },
+  { value: "400+", label: "Students Served", countUp: true },
+  { value: "5+", label: "Competitions & Showcases", countUp: true },
 ];
 
 const highlights = [
@@ -37,6 +52,8 @@ const competitions = [
 const BLACK         = "#0D0D0D";
 const GOLD          = "#C9A84C";
 const GOLD_GRADIENT = "linear-gradient(90deg, #A67208 0%, #D4A820 22%, #FBE96A 44%, #FFFAAA 52%, #F0CC40 68%, #C89010 84%, #A67208 100%)";
+// Prototype gradient for the "Sign Up for Classes" button — no pale center streak, richer metallic tones.
+const PREMIUM_GOLD_GRADIENT = "linear-gradient(90deg, #5C4111 0%, #99762A 20%, #D2AD52 40%, #C0973A 50%, #D2AD52 60%, #99762A 80%, #5C4111 100%)";
 
 const goldText: React.CSSProperties = {
   background: GOLD_GRADIENT,
@@ -46,31 +63,60 @@ const goldText: React.CSSProperties = {
 };
 const goldBg: React.CSSProperties = { background: GOLD_GRADIENT };
 
+const teamPhotos = ["/images/team-diljit-1.jpg", "/images/team-diljit-2.jpg"];
+
 const navLinks = [
   { label: "Home",    href: "#home"    },
-  { label: "About",   href: "#about"   },
+  { label: "About Us", href: "/about"  },
   { label: "Classes", href: "#classes" },
   { label: "Events",  href: "#events"  },
   { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "/booking" },
+  { label: "Book Us", href: "/booking" },
 ];
 
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [aboutBg, setAboutBg] = useState(teamPhotos[0]);
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const hasFiredRef = useRef<boolean[]>([]);
+
+  const advanceSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+
+  // Picked client-side (after hydration) so the choice is genuinely random per visit without a server/client mismatch.
+  useEffect(() => {
+    setAboutBg(teamPhotos[Math.floor(Math.random() * teamPhotos.length)]);
+  }, []);
+
+  // Each clip plays out (almost) its own length, then crossfades to the next — rather than a fixed timer.
+  useEffect(() => {
+    hasFiredRef.current[currentSlide] = false;
+    const active = videoRefs.current[currentSlide];
+    if (active) {
+      active.currentTime = 0;
+      active.play().catch(() => {});
+    }
+    // Safety net in case a clip's video never reports a duration (e.g. a missing/broken file).
+    const fallback = setTimeout(advanceSlide, 20000);
+    return () => clearTimeout(fallback);
+  }, [currentSlide]);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 4500);
-    return () => clearInterval(timer);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <main className="min-h-screen bg-white text-neutral-900">
 
       {/* ── NAVBAR ── */}
-      <header className="sticky top-0 z-50" style={{ backgroundColor: BLACK }}>
+      <header
+        className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+        style={{ backgroundColor: scrolled ? BLACK : "transparent" }}
+      >
         <nav className="flex w-full items-center justify-between px-10 py-4">
           <a href="#home" className="text-xl font-black tracking-tight" style={goldText}>
             Got Bhangra?
@@ -120,7 +166,7 @@ export default function Home() {
       {/* ── HERO — Full-bleed photo ── */}
       <section
         id="home"
-        className="relative min-h-[760px] overflow-hidden"
+        className="relative min-h-screen overflow-hidden"
         style={{ backgroundColor: BLACK }}
       >
         {heroSlides.map((s, index) => (
@@ -129,15 +175,41 @@ export default function Home() {
             className="absolute inset-0"
             style={{ opacity: currentSlide === index ? 1 : 0, transition: "opacity 1s ease-in-out" }}
           >
-            <Image src={s.image} alt="" fill priority={index === 0} className="object-cover object-center" />
+            <video
+              ref={(el) => { videoRefs.current[index] = el; }}
+              autoPlay
+              muted
+              playsInline
+              preload={index === 0 ? "auto" : "none"}
+              poster={s.image}
+              onTimeUpdate={(e) => {
+                if (index !== currentSlide || hasFiredRef.current[index]) return;
+                const el = e.currentTarget;
+                if (!isFinite(el.duration)) return;
+                const threshold = Math.max(el.duration - (s.fadeBefore ?? 0), 0);
+                if (el.currentTime >= threshold) {
+                  hasFiredRef.current[index] = true;
+                  advanceSlide();
+                }
+              }}
+              onEnded={() => { if (index === currentSlide && !hasFiredRef.current[index]) advanceSlide(); }}
+              onError={() => { if (index === currentSlide) setTimeout(advanceSlide, 3000); }}
+              className="h-full w-full object-cover"
+              style={{ objectPosition: `center ${s.focus ?? 50}%` }}
+            >
+              <source src={s.video} type="video/mp4" />
+            </video>
           </div>
         ))}
         <div className="absolute inset-0 bg-black/40" />
 
-        <div className="relative mx-auto flex min-h-[760px] max-w-7xl flex-col justify-center px-6 py-24">
-          <p className="mb-4 text-sm font-bold uppercase tracking-widest" style={goldText}>
-            Southern California
-          </p>
+        <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-24">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="h-[2px] w-10" style={goldBg} />
+            <p className="text-sm font-bold uppercase tracking-widest" style={goldText}>
+              California&apos;s #1 Bhangra Academy
+            </p>
+          </div>
           <div className="relative" style={{ width: "min(920px, 90vw)", height: 280 }}>
             <Image
               src="/images/logo.png"
@@ -194,13 +266,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── ABOUT — Stars background ── */}
-      <section id="about" className="relative overflow-hidden px-6 py-24">
+      {/* ── ACHIEVEMENTS — Stars background ── */}
+      <section className="relative overflow-hidden px-6 py-24">
         <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/images/stars-bg.jpg)" }} />
+        <div className="absolute inset-0 bg-black/70" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map((stat, index) => (
+              <Reveal key={stat.label} delay={index * 0.08} className="text-center lg:text-left">
+                <p className="text-5xl font-black md:text-6xl" style={goldText}>
+                  {stat.countUp ? <CountUp value={stat.value} /> : stat.value}
+                </p>
+                <p className="mt-2 text-sm font-medium text-white/50">{stat.label}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal className="mt-16 flex flex-col items-center gap-6 border-t border-white/10 pt-16 sm:flex-row sm:justify-between">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/40">As Featured On</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+              {featuredOn.map((name) => (
+                <span key={name} className="text-lg font-black text-white/80 md:text-xl">{name}</span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── ABOUT — Random team photo background ── */}
+      <section id="about" className="relative overflow-hidden px-6 py-24">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${aboutBg})` }} />
         <div className="absolute inset-0 bg-black/60" />
 
         <div className="relative mx-auto max-w-7xl">
-          <div className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <Reveal className="mb-16 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>About</p>
               <h2 className="max-w-xl text-4xl font-black leading-tight text-white md:text-6xl">
@@ -217,62 +317,71 @@ export default function Home() {
                 className="rounded-full px-5 py-2 text-sm font-bold text-black transition hover:opacity-85"
                 style={goldBg}
               >
-                Learn More →
+                Meet the Founders →
               </a>
             </div>
-          </div>
+          </Reveal>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {highlights.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-3xl p-10 transition hover:-translate-y-1"
-                style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
-              >
-                <div className="mb-6 h-1 w-12 rounded-full" style={goldBg} />
-                <p className="mb-3 text-xs font-bold tracking-widest" style={{ color: "rgba(255,255,255,0.35)" }}>{item.label}</p>
-                <h3 className="text-xl font-black leading-snug text-white">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7" style={{ color: "rgba(255,255,255,0.60)" }}>{item.text}</p>
-              </div>
+            {highlights.map((item, index) => (
+              <Reveal key={item.title} delay={index * 0.1}>
+                <div
+                  className="h-full rounded-3xl p-10 transition hover:-translate-y-1"
+                  style={{ backgroundColor: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
+                >
+                  <div className="mb-6 h-1 w-12 rounded-full" style={goldBg} />
+                  <p className="mb-3 text-xs font-bold tracking-widest" style={{ color: "rgba(255,255,255,0.35)" }}>{item.label}</p>
+                  <h3 className="text-xl font-black leading-snug text-white">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-7" style={{ color: "rgba(255,255,255,0.60)" }}>{item.text}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── CLASSES — White ── */}
-      <section id="classes" className="bg-white px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-16">
+      {/* ── CLASSES — Photo background ── */}
+      <section id="classes" className="relative overflow-hidden px-6 py-24">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url(/images/gallery/6.jpg)", backgroundAttachment: "fixed" }}
+        />
+        <div className="absolute inset-0 bg-black/45" />
+
+        <div className="relative mx-auto max-w-7xl">
+          <Reveal className="mb-16">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>Classes</p>
-            <h2 className="max-w-xl text-4xl font-black leading-tight text-neutral-900 md:text-6xl">
+            <h2 className="max-w-xl text-4xl font-black leading-tight text-white md:text-6xl">
               Join the Got<br />Bhangra Family
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-            {classCards.map((cls) => (
-              <div
-                key={cls.name}
-                className="rounded-3xl border border-neutral-100 p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-md"
-              >
-                <div className="mb-4 h-0.5 w-10 rounded-full" style={goldBg} />
-                <h3 className="text-xl font-black text-neutral-900">{cls.name}</h3>
-                <p className="mt-3 text-sm leading-6 text-neutral-500">{cls.desc}</p>
-              </div>
+            {classCards.map((cls, index) => (
+              <Reveal key={cls.name} delay={index * 0.08}>
+                <div
+                  className="h-full rounded-3xl p-8 transition hover:-translate-y-2"
+                  style={{ backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)" }}
+                >
+                  <div className="mb-4 h-0.5 w-10 rounded-full" style={goldBg} />
+                  <h3 className="text-xl font-black text-white">{cls.name}</h3>
+                  <p className="mt-3 text-sm leading-6" style={{ color: "rgba(255,255,255,0.65)" }}>{cls.desc}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-10 text-center">
+          <Reveal className="mt-10 text-center">
             <a
               href="https://linktr.ee/gotbhangra"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex rounded-full px-8 py-3.5 text-sm font-bold text-black shadow-lg transition hover:opacity-90"
-              style={goldBg}
+              className="gold-shine inline-flex rounded-full px-8 py-3.5 text-sm font-bold text-black transition hover:-translate-y-0.5"
+              style={{ background: PREMIUM_GOLD_GRADIENT, boxShadow: "0 10px 30px -6px rgba(201,168,76,0.65), inset 0 1px 0 rgba(255,255,255,0.5)" }}
             >
               Sign Up for Classes →
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -283,7 +392,7 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-7xl">
           <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-            <div>
+            <Reveal>
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-white/40">Performances</p>
               <h2 className="max-w-xl text-4xl font-black leading-tight text-white md:text-6xl">
                 Book Got Bhangra for Your Next Event
@@ -299,17 +408,18 @@ export default function Home() {
               >
                 Send Booking Inquiry
               </a>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-2 gap-4">
-              {events.map((event) => (
-                <div
-                  key={event}
-                  className="rounded-2xl px-6 py-8 text-sm font-black uppercase tracking-wide text-white transition hover:bg-white/10"
-                  style={{ backgroundColor: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}50` }}
-                >
-                  {event}
-                </div>
+              {events.map((event, index) => (
+                <Reveal key={event} delay={index * 0.08}>
+                  <div
+                    className="rounded-2xl px-6 py-8 text-sm font-black uppercase tracking-wide text-white transition hover:bg-white/10"
+                    style={{ backgroundColor: "rgba(255,255,255,0.06)", border: `1px solid ${GOLD}50` }}
+                  >
+                    {event}
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -319,25 +429,26 @@ export default function Home() {
       {/* ── GALLERY — White ── */}
       <section id="gallery" className="bg-white px-6 py-24">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-16">
+          <Reveal className="mb-16">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>Gallery</p>
             <h2 className="text-4xl font-black text-neutral-900 md:text-6xl">Got Memories</h2>
-          </div>
+          </Reveal>
 
           <div className="grid gap-4 md:grid-cols-3">
-            {GALLERY_IMAGES.slice(0, 6).map((src) => (
-              <Link
-                key={src}
-                href="/gallery"
-                className="group relative flex h-72 items-end overflow-hidden rounded-3xl bg-neutral-100 bg-cover bg-center p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-                style={{
-                  backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.7), transparent 55%), url(${src})`,
-                }}
-              >
-                <p className="text-xs font-bold uppercase tracking-widest text-white/60 transition group-hover:text-white">
-                  Got Bhangra
-                </p>
-              </Link>
+            {GALLERY_IMAGES.slice(0, 6).map((src, index) => (
+              <Reveal key={src} delay={(index % 3) * 0.08}>
+                <Link
+                  href="/gallery"
+                  className="group relative flex h-72 items-end overflow-hidden rounded-3xl bg-neutral-100 bg-cover bg-center p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+                  style={{
+                    backgroundImage: `linear-gradient(to top, rgba(0,0,0,0.7), transparent 55%), url(${src})`,
+                  }}
+                >
+                  <p className="text-xs font-bold uppercase tracking-widest text-white/60 transition group-hover:text-white">
+                    Got Bhangra
+                  </p>
+                </Link>
+              </Reveal>
             ))}
           </div>
 

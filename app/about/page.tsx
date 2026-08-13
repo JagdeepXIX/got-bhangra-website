@@ -1,8 +1,42 @@
+import fs from "fs";
+import path from "path";
 import Link from "next/link";
 import Image from "next/image";
 
-const BLACK   = "#0D0D0D";
-const PEACOCK = "#005F73";
+const ARTIST_PHOTO_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+
+function findArtistPhoto(name: string): string | null {
+  const firstName = name.split(" ")[0].toLowerCase();
+  for (const ext of ARTIST_PHOTO_EXTENSIONS) {
+    const filePath = path.join(process.cwd(), "public", "images", "artists", `${firstName}.${ext}`);
+    if (fs.existsSync(filePath)) return `/images/artists/${firstName}.${ext}`;
+  }
+  return null;
+}
+
+const BLACK = "#0D0D0D";
+const GOLD_GRADIENT = "linear-gradient(90deg, #A67208 0%, #D4A820 22%, #FBE96A 44%, #FFFAAA 52%, #F0CC40 68%, #C89010 84%, #A67208 100%)";
+
+const goldText: React.CSSProperties = {
+  background: GOLD_GRADIENT,
+  WebkitBackgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  backgroundClip: "text",
+};
+const goldBg: React.CSSProperties = { background: GOLD_GRADIENT };
+
+const artists = [
+  "Diljit Doosanjh",
+  "Karan Aujla",
+  "Raf Sappera",
+  "Ammy Virk",
+  "Jazzy B",
+  "Sukha",
+  "Gurdas Maan",
+  "Satinder Saartaj",
+  "Nirvair Pannu",
+  "Gurnam Bhullar",
+];
 
 export const metadata = {
   title: "About — Got Bhangra?",
@@ -15,7 +49,7 @@ export default function AboutPage() {
       {/* Navbar */}
       <header className="sticky top-0 z-50" style={{ backgroundColor: BLACK }}>
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-xl font-black tracking-tight" style={{ color: PEACOCK }}>
+          <Link href="/" className="text-xl font-black tracking-tight" style={goldText}>
             Got Bhangra?
           </Link>
           <Link href="/" className="text-sm font-medium text-white/60 transition hover:text-white">
@@ -27,11 +61,11 @@ export default function AboutPage() {
       {/* Hero */}
       <section className="px-6 py-24" style={{ borderBottom: `1px solid #f0f0f0` }}>
         <div className="mx-auto max-w-7xl">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: PEACOCK }}>
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
             Our Story
           </p>
           <h1 className="max-w-3xl text-5xl font-black leading-tight text-neutral-900 md:text-7xl">
-            The People Behind Got Bhangra?
+            The Brothers Behind It All
           </h1>
         </div>
       </section>
@@ -56,7 +90,7 @@ export default function AboutPage() {
 
             {/* Text */}
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: PEACOCK }}>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
                 Founders
               </p>
               <h2 className="text-4xl font-black leading-tight text-neutral-900 md:text-5xl">
@@ -98,7 +132,7 @@ export default function AboutPage() {
       <section className="px-6 py-24" style={{ backgroundColor: "#fafafa", borderTop: "1px solid #f0f0f0" }}>
         <div className="mx-auto max-w-7xl">
           <div className="mb-16">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={{ color: PEACOCK }}>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
               Mission & Goals
             </p>
             <h2 className="max-w-2xl text-4xl font-black leading-tight text-neutral-900 md:text-5xl">
@@ -128,12 +162,55 @@ export default function AboutPage() {
                 key={item.num}
                 className="rounded-3xl border border-neutral-100 bg-white p-10 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="mb-6 h-1 w-12 rounded-full" style={{ backgroundColor: PEACOCK }} />
+                <div className="mb-6 h-1 w-12 rounded-full" style={goldBg} />
                 <p className="mb-3 text-xs font-bold tracking-widest text-neutral-400">{item.num}</p>
                 <h3 className="text-xl font-black leading-snug text-neutral-900">{item.title}</h3>
                 <p className="mt-4 text-sm leading-7 text-neutral-500">{item.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Artists */}
+      <section className="px-6 py-24" style={{ backgroundColor: BLACK }}>
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-16">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
+              Collaborations
+            </p>
+            <h2 className="max-w-2xl text-4xl font-black leading-tight text-white md:text-5xl">
+              Proud to Have Danced For
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+            {artists.map((name) => {
+              const photo = findArtistPhoto(name);
+              const initials = name
+                .split(" ")
+                .map((w) => w[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase();
+              return (
+                <div key={name} className="text-center">
+                  <div
+                    className="relative overflow-hidden rounded-3xl"
+                    style={{ aspectRatio: "5/6", backgroundColor: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }}
+                  >
+                    {photo ? (
+                      <Image src={photo} alt={name} fill className="object-cover" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center">
+                        <span className="text-6xl font-black" style={goldText}>{initials}</span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="mt-5 text-lg font-black uppercase tracking-wide text-white">{name}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
