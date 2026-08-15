@@ -6,15 +6,17 @@ import Image from "next/image";
 import { GALLERY_IMAGES } from "@/lib/gallery";
 import { Reveal } from "@/components/Reveal";
 import { CountUp } from "@/components/CountUp";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 
 const heroSlides = [
   { title: "As Seen On The Tonight Show.", subtitle: "Performing live with Diljit Dosanjh on national television.", image: "/images/hero-7.jpg", video: "/videos/hero-7.mp4", focus: 50, fadeBefore: 1.5 },
+  { title: "Live On Stage.", subtitle: "Full-out performance energy, straight from competition.", image: "/images/hero-clip2.jpg", video: "/videos/hero-clip2.mp4", focus: 50, fadeBefore: 1.5 },
   { title: "Perform With Confidence.", subtitle: "Train with an academy rooted in culture, energy, and community.", image: "/images/hero-2.jpg", video: "/videos/hero-2.mp4", focus: 32, fadeBefore: 1 },
-  { title: "Book Us For Events.", subtitle: "Weddings, cultural events, school events, private parties, and more.", image: "/images/hero-3.jpg", video: "/videos/hero-3.mp4", focus: 68, fadeBefore: 1.2 },
-  { title: "Trained For The Big Stage.", subtitle: "From local classes to arena performances.", image: "/images/hero-4.jpg", video: "/videos/hero-4.mp4", focus: 62, fadeBefore: 1.3 },
-  { title: "Fans In The Front Row.", subtitle: "Sharing the stage with the biggest names in Punjabi music.", image: "/images/hero-5.jpg", video: "/videos/hero-5.mp4", focus: 58, fadeBefore: 1.3 },
   { title: "Competing At The Highest Level.", subtitle: "Junior and senior teams competing across the country.", image: "/images/hero-6.jpg", video: "/videos/hero-6.mp4", focus: 50, fadeBefore: 1.5 },
+  { title: "Fans In The Front Row.", subtitle: "Sharing the stage with the biggest names in Punjabi music.", image: "/images/hero-5.jpg", video: "/videos/hero-5.mp4", focus: 58, fadeBefore: 1.3 },
   { title: "Learn Bhangra.", subtitle: "High-energy classes for kids, teens, and adults.", image: "/images/hero-1.jpg", video: "/videos/hero-1.mp4", focus: 58, fadeBefore: 1.5 },
+  { title: "Trained For The Big Stage.", subtitle: "From local classes to arena performances.", image: "/images/hero-4.jpg", video: "/videos/hero-4.mp4", focus: 62, fadeBefore: 1.3 },
 ];
 
 const featuredOn = ["The Tonight Show Starring Jimmy Fallon", "Coachella", "Diljit Dosanjh World Tours"];
@@ -23,31 +25,27 @@ const stats = [
   { value: "2018", label: "Founded" },
   { value: "2", label: "SoCal Locations", countUp: true },
   { value: "400+", label: "Students Served", countUp: true },
-  { value: "5+", label: "Competitions & Showcases", countUp: true },
+  { value: "10+", label: "Competitions & Showcases", countUp: true },
 ];
 
 const highlights = [
-  { label: "01", title: "Southern California Bhangra Academy", text: "Got Bhangra is a dance academy focused on teaching Bhangra through energetic classes, cultural pride, and community-based learning." },
-  { label: "02", title: "Classes For All Levels", text: "Whether you are brand new or experienced, our classes build rhythm, confidence, stamina, and stage presence." },
-  { label: "03", title: "Performances & Events", text: "Got Bhangra is available for weddings, parties, school events, corporate events, cultural shows, and private celebrations." },
+  { label: "01", title: "Teaching the Next Generation", text: "We introduce young dancers to Punjabi culture through Bhangra — giving kids and teens a real connection to where the dance comes from, not just the steps." },
+  { label: "02", title: "Keeping Culture Alive", text: "Every class, rehearsal, and performance carries tradition forward — passing down the music, movement, and roots of Punjab to the next generation." },
+  { label: "03", title: "Sharing It With the World", text: "From local stages to national television, we bring Punjabi culture to new audiences and share it with pride everywhere we perform." },
+];
+
+const ageGroups = [
+  { title: "Kids Classes", ages: "Ages 5–12", text: "A high-energy introduction to Bhangra and Punjabi culture. No experience needed — just bring the energy." },
+  { title: "Teen Classes", ages: "Ages 13–17", text: "Building technique, confidence, and stage presence — for teens ready to take their dancing further." },
+  { title: "Adult Classes", ages: "Ages 18+", text: "For every level, from complete beginners to experienced dancers. Stay fit, connect with culture, and join the community." },
 ];
 
 const classCards = [
-  { name: "Kids Classes", desc: "Fun, foundational Bhangra for young dancers." },
-  { name: "Beginner Classes", desc: "Start from scratch — no experience needed." },
   { name: "Orange County Location", desc: "Classes held in Anaheim — serving Orange County." },
   { name: "Inland Empire Location", desc: "Classes held in the Inland Empire area." },
 ];
 
 const events = ["Weddings", "Birthdays", "School Events", "Corporate Events", "Cultural Shows", "Private Parties"];
-const competitions = [
-  { name: "JJD 26",                    slug: "jjd-26"           },
-  { name: "Aura Tour 26",              slug: "aura-tour-26"     },
-  { name: "Bhangra in the Swamp 2026", slug: "bits-26"          },
-  { name: "GHG 23/24/25",              slug: "ghg"              },
-  { name: "Dil-Luminati Tour",         slug: "dil-luminati-tour"},
-];
-
 // ── Palette: Black × White × Metallic Gold ───────────────────
 const BLACK         = "#0D0D0D";
 const GOLD          = "#C9A84C";
@@ -65,19 +63,8 @@ const goldBg: React.CSSProperties = { background: GOLD_GRADIENT };
 
 const teamPhotos = ["/images/team-diljit-1.jpg", "/images/team-diljit-2.jpg"];
 
-const navLinks = [
-  { label: "Home",    href: "#home"    },
-  { label: "About Us", href: "/about"  },
-  { label: "Classes", href: "#classes" },
-  { label: "Events",  href: "#events"  },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Book Us", href: "/booking" },
-];
-
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [aboutBg, setAboutBg] = useState(teamPhotos[0]);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const hasFiredRef = useRef<boolean[]>([]);
@@ -102,66 +89,10 @@ export default function Home() {
     return () => clearTimeout(fallback);
   }, [currentSlide]);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <main className="min-h-screen bg-white text-neutral-900">
 
-      {/* ── NAVBAR ── */}
-      <header
-        className="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
-        style={{ backgroundColor: scrolled ? BLACK : "transparent" }}
-      >
-        <nav className="flex w-full items-center justify-between px-10 py-4">
-          <a href="#home" className="text-xl font-black tracking-tight" style={goldText}>
-            Got Bhangra?
-          </a>
-          <div className="hidden items-center gap-8 text-sm font-medium text-white/60 md:flex">
-            {navLinks.map(({ label, href }) => (
-              <a key={href} href={href} className="transition hover:text-white">{label}</a>
-            ))}
-          </div>
-          <div className="flex items-center gap-3">
-            <a
-              href="https://linktr.ee/gotbhangra"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden rounded-full px-5 py-2 text-sm font-bold text-black transition hover:opacity-85 md:block"
-              style={goldBg}
-            >
-              Join Classes
-            </a>
-            <button onClick={() => setMenuOpen(!menuOpen)} className="flex flex-col gap-1.5 md:hidden" aria-label="Toggle menu">
-              <span className={`h-0.5 w-6 bg-white transition-all ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
-              <span className={`h-0.5 w-6 bg-white transition-all ${menuOpen ? "opacity-0" : ""}`} />
-              <span className={`h-0.5 w-6 bg-white transition-all ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
-            </button>
-          </div>
-        </nav>
-        {menuOpen && (
-          <div className="border-t border-white/10 px-6 py-4 md:hidden" style={{ backgroundColor: BLACK }}>
-            <div className="flex flex-col gap-4 text-sm font-medium text-white/60">
-              {navLinks.map(({ label, href }) => (
-                <a key={href} href={href} onClick={() => setMenuOpen(false)} className="hover:text-white">{label}</a>
-              ))}
-              <a
-                href="https://linktr.ee/gotbhangra"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 rounded-full px-5 py-2 text-center font-bold text-black"
-                style={goldBg}
-              >
-                Join Classes
-              </a>
-            </div>
-          </div>
-        )}
-      </header>
+      <Navbar transparent />
 
       {/* ── HERO — Full-bleed photo ── */}
       <section
@@ -207,7 +138,7 @@ export default function Home() {
           <div className="mb-4 flex items-center gap-3">
             <span className="h-[2px] w-10" style={goldBg} />
             <p className="text-sm font-bold uppercase tracking-widest" style={goldText}>
-              California&apos;s #1 Bhangra Academy
+              SoCal&apos;s #1 Bhangra Academy
             </p>
           </div>
           <div className="relative" style={{ width: "min(920px, 90vw)", height: 280 }}>
@@ -227,24 +158,19 @@ export default function Home() {
               View Classes
             </a>
             <a
-              href="#events"
+              href="/booking"
               className="rounded-full border-2 border-white/30 px-7 py-3.5 text-center text-sm font-bold text-white transition hover:border-white hover:bg-white/10"
             >
               Book Us For Events
             </a>
           </div>
-          <div className="mt-10 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-widest text-white/30">Events</span>
-            {competitions.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/events/${c.slug}`}
-                className="rounded-full border px-3 py-1 text-xs font-semibold text-white/70 transition hover:text-white"
-                style={{ borderColor: `${GOLD}80`, backgroundColor: `${GOLD}25` }}
-              >
-                {c.name}
-              </Link>
-            ))}
+          <div className="mt-10">
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/50 transition hover:text-white"
+            >
+              View All Events <span style={goldText}>→</span>
+            </Link>
           </div>
 
           {/* Slide indicators */}
@@ -317,7 +243,7 @@ export default function Home() {
                 className="rounded-full px-5 py-2 text-sm font-bold text-black transition hover:opacity-85"
                 style={goldBg}
               >
-                Meet the Founders →
+                More About Us →
               </a>
             </div>
           </Reveal>
@@ -340,6 +266,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── FOR EVERYONE — White, ages & skill levels ── */}
+      <section className="bg-white px-6 py-16">
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>We Teach</p>
+            <h2 className="text-4xl font-black leading-tight text-neutral-900 md:text-6xl">
+              Every Age. Every Level.<br />
+              <span style={goldText}>Every Dancer.</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-neutral-500">
+              Got Bhangra welcomes dancers starting at age 5 all the way up to adults — whether
+              you&apos;ve never danced before or you&apos;re looking to sharpen skills you already
+              have. Every class is built to meet you exactly where you are.
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-10">
+          <div className="flex flex-col justify-center gap-4">
+            {ageGroups.map((group, index) => (
+              <Reveal key={group.title} delay={index * 0.1}>
+                <div className="rounded-3xl border border-neutral-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl sm:p-8">
+                  <p className="mb-1.5 text-xs font-bold uppercase tracking-widest" style={goldText}>{group.ages}</p>
+                  <h3 className="text-xl font-black text-neutral-900 md:text-2xl">{group.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-neutral-500">{group.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={0.15} className="relative aspect-[3/4] overflow-hidden rounded-3xl bg-neutral-100 lg:aspect-auto">
+            <Image
+              src="/images/classes-hero.jpg"
+              alt="Got Bhangra students"
+              fill
+              className="object-cover"
+              style={{ objectPosition: "50% 30%" }}
+            />
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── CLASSES — Photo background ── */}
       <section id="classes" className="relative overflow-hidden px-6 py-24">
         <div
@@ -356,7 +324,7 @@ export default function Home() {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+          <div className="mx-auto grid max-w-2xl gap-6 sm:grid-cols-2">
             {classCards.map((cls, index) => (
               <Reveal key={cls.name} delay={index * 0.08}>
                 <div
@@ -473,41 +441,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── FOOTER — Black ── */}
-      <footer id="contact" className="px-6 py-20 text-white" style={{ backgroundColor: BLACK }}>
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-16 grid gap-10 md:grid-cols-2 md:items-end">
-            <div>
-              <h2 className="text-5xl font-black tracking-tight text-white md:text-7xl">
-                Got Bhangra?
-              </h2>
-              <p className="mt-5 max-w-md text-sm leading-7 text-white/45">
-                Southern California Bhangra Dance Academy. Join classes, book us for events,
-                or reach out to learn more.
-              </p>
-            </div>
-            <div className="space-y-4 text-sm text-white/45 md:text-right">
-              <p>
-                <a href="https://instagram.com/gotbhangra" target="_blank" rel="noopener noreferrer"
-                   className="font-semibold hover:underline" style={goldText}>
-                  Instagram: @gotbhangra
-                </a>
-              </p>
-              <p>
-                <a href="https://linktr.ee/gotbhangra" target="_blank" rel="noopener noreferrer"
-                   className="font-semibold hover:underline" style={goldText}>
-                  linktr.ee/gotbhangra
-                </a>
-              </p>
-              <p>Location: Southern California</p>
-            </div>
-          </div>
-          <div className="flex flex-col gap-2 border-t border-white/10 pt-8 text-xs text-white/20 md:flex-row md:justify-between">
-            <p>© 2018–{new Date().getFullYear()} Got Bhangra. All rights reserved.</p>
-            <p>Southern California Bhangra Dance Academy</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

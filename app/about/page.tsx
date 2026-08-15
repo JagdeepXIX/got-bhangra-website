@@ -1,7 +1,8 @@
 import fs from "fs";
 import path from "path";
-import Link from "next/link";
 import Image from "next/image";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 
 const ARTIST_PHOTO_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 
@@ -46,33 +47,53 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
 
-      {/* Navbar */}
-      <header className="sticky top-0 z-50" style={{ backgroundColor: BLACK }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-xl font-black tracking-tight" style={goldText}>
-            Got Bhangra?
-          </Link>
-          <Link href="/" className="text-sm font-medium text-white/60 transition hover:text-white">
-            ← Back to Home
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
-      {/* Hero */}
-      <section className="px-6 py-24" style={{ borderBottom: `1px solid #f0f0f0` }}>
-        <div className="mx-auto max-w-7xl">
+      {/* Logo Banner */}
+      <section className="flex justify-center px-6 py-14" style={{ backgroundColor: BLACK }}>
+        <div className="relative w-full" style={{ maxWidth: 480, height: 150 }}>
+          <Image
+            src="/images/logo.png"
+            alt="Got Bhangra? Dance Academy"
+            fill
+            style={{ objectFit: "cover", objectPosition: "center 49%", mixBlendMode: "screen" }}
+          />
+        </div>
+      </section>
+
+      {/* Overview */}
+      <section className="px-6 py-20" style={{ background: "linear-gradient(to bottom, #eeeeee 0%, #ffffff 30%, #eeeeee 65%, #ffffff 100%)" }}>
+        <div className="mx-auto max-w-7xl text-center">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
-            Our Story
+            Got Bhangra?
           </p>
-          <h1 className="max-w-3xl text-5xl font-black leading-tight text-neutral-900 md:text-7xl">
-            The Brothers Behind It All
+          <h1 className="whitespace-nowrap font-black leading-tight text-neutral-900 text-[clamp(1.1rem,4vw,4rem)]">
+            Southern California&apos;s <span style={goldText}>#1</span> Bhangra Academy
           </h1>
+          <p className="mx-auto mt-6 max-w-4xl text-sm leading-8 text-neutral-500 md:text-base lg:text-lg">
+            Founded in 2018, Got Bhangra? is a dance academy built on culture, energy, and
+            community. We teach dancers of every age — from kids as young as 5 through
+            teens and adults — meeting complete beginners and seasoned performers alike
+            exactly where they are. Beyond classes, we compete at the junior and senior
+            level and perform at weddings, cultural events, and shows across the region.
+            We hold classes at two locations: Anaheim in Orange County, and across the
+            Inland Empire.
+          </p>
         </div>
       </section>
 
       {/* Founders */}
-      <section className="px-6 py-24">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
+          <div className="mb-14">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
+              Our Story
+            </p>
+            <h2 className="max-w-2xl text-3xl font-black leading-tight text-neutral-900 sm:text-4xl md:text-5xl">
+              The Brothers Behind It All
+            </h2>
+          </div>
+
           <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
 
             {/* Photo */}
@@ -93,9 +114,9 @@ export default function AboutPage() {
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em]" style={goldText}>
                 Founders
               </p>
-              <h2 className="text-4xl font-black leading-tight text-neutral-900 md:text-5xl">
+              <h3 className="text-4xl font-black leading-tight text-neutral-900 md:text-5xl">
                 Rattanjot & Harjot<br />Singh Chahal
-              </h2>
+              </h3>
               <div className="mt-8 space-y-5 text-sm leading-8 text-neutral-500">
                 <p>
                   Rattanjot Singh Chahal and Harjot Singh Chahal have been dancing for as long as they can
@@ -144,18 +165,18 @@ export default function AboutPage() {
             {[
               {
                 num: "01",
-                title: "Preserve the Culture",
-                text: "Bhangra carries centuries of Punjabi heritage. Our mission is to teach it with accuracy, pride, and respect — so every student understands the tradition behind every move.",
+                title: "Teaching the Next Generation",
+                text: "We introduce young dancers to Punjabi culture through Bhangra — giving kids and teens a real connection to where the dance comes from, not just the steps.",
               },
               {
                 num: "02",
-                title: "Develop Real Dancers",
-                text: "We train students to compete and perform at the highest levels — building technique, stamina, stage presence, and the mental strength it takes to perform under pressure.",
+                title: "Keeping Culture Alive",
+                text: "Every class, rehearsal, and performance carries tradition forward — passing down the music, movement, and roots of Punjab to the next generation.",
               },
               {
                 num: "03",
-                title: "Build a Community",
-                text: "Got Bhangra? is more than an academy. It is a family. We want every student to walk away not just as a better dancer, but as a more confident, connected, and culturally grounded person.",
+                title: "Sharing It With the World",
+                text: "From local stages to national television, we bring Punjabi culture to new audiences and share it with pride everywhere we perform.",
               },
             ].map((item) => (
               <div
@@ -215,10 +236,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="px-6 py-10 text-center text-xs text-neutral-300" style={{ borderTop: "1px solid #f0f0f0" }}>
-        © 2018–{new Date().getFullYear()} Got Bhangra. All rights reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { GALLERY_IMAGES } from "@/lib/gallery";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 
-const BLACK         = "#0D0D0D";
 const GOLD_GRADIENT = "linear-gradient(90deg, #A67208 0%, #D4A820 22%, #FBE96A 44%, #FFFAAA 52%, #F0CC40 68%, #C89010 84%, #A67208 100%)";
 
 const goldText: React.CSSProperties = {
@@ -41,17 +41,7 @@ export default function GalleryPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Navbar */}
-      <header className="sticky top-0 z-50" style={{ backgroundColor: BLACK }}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <Link href="/" className="text-xl font-black tracking-tight" style={goldText}>
-            Got Bhangra?
-          </Link>
-          <Link href="/" className="text-sm font-medium text-white/60 transition hover:text-white">
-            ← Back to Home
-          </Link>
-        </div>
-      </header>
+      <Navbar />
 
       {/* Hero */}
       <section className="px-6 py-20">
@@ -61,7 +51,7 @@ export default function GalleryPage() {
             Got Memories
           </h1>
           <p className="mt-6 max-w-xl text-sm leading-7 text-neutral-500">
-            Photos from classes, rehearsals, and performances across Southern California.
+            Our memories are endless.
           </p>
         </div>
       </section>
@@ -134,10 +124,7 @@ export default function GalleryPage() {
         </div>
       )}
 
-      {/* Footer */}
-      <footer className="px-6 py-10 text-center text-xs text-neutral-300" style={{ borderTop: "1px solid #f0f0f0" }}>
-        © 2018–{new Date().getFullYear()} Got Bhangra. All rights reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }
